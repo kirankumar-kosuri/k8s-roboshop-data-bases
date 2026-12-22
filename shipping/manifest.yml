@@ -39,10 +39,10 @@ spec:
 
         resources:
           requests:
-            cpu: "100m"
+            cpu: "200m"
             memory: "120Mi" 
           limits:
-            cpu: "100m"
+            cpu: "500m"
             memory: "120Mi"
 
         envFrom:
@@ -58,12 +58,14 @@ spec:
             port: liveness-port
           failureThreshold: 1
           periodSeconds: 15
+          initialDelaySeconds: 60
         livenessProbe:
           httpGet:
             path: /health
             port: liveness-port
           failureThreshold: 1
           periodSeconds: 15
+          initialDelaySeconds: 60
 ---
 apiVersion: v1
 kind: Service
