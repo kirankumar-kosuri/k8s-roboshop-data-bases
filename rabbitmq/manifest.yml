@@ -55,7 +55,7 @@ spec:
 
         volumeMounts:
         - name: rabbitmq
-          mountPath: /var/lib/rabbitm
+          mountPath: /var/lib/rabbitmq
 
         env:
         - name: RABBITMQ_DEFAULT_USER
